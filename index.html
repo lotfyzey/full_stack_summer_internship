@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بوابة كورسات الطلبة - الرئيسية</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title">بوابة <span>كورسات الطلبة</span></div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="computer.html">هندسة الحاسب</a></li>
+        <li><a href="communications.html">الاتصالات</a></li>
+        <li><a href="control.html">التحكم</a></li>
+        <li><a href="material.html">Material</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="webinar-banner-slot"></div>
+
+  <section class="page-intro">
+    <h1>مرحبًا بيك في بوابة كورسات الطلبة</h1>
+    <p>
+      مكان واحد يجمع أفضل الكورسات المقترحة من الطلبة لكل قسم، بالإضافة لفيديوهات
+      ومصادر عن الدراسة والسفر والفريلانسينج. اختار قسمك وابدأ.
+   
+    حبينا نساعد بعض بحيث اي حد عنده معلومه عن كورس معين يضيفه.
+     ومتوفر ايضا امكانيه ايضافه ويبينار من دكتور حابب يضيف لينا معلومه عن السفر العمل الحر الشغل الماجستر الخ.</p>
+ 
+  </section>
+
+  <section class="department-grid">
+    <a class="department-card" href="computer.html">
+      <span class="icon">💻</span>
+      <h3>هندسة الحاسب</h3>
+      <p>كورسات في البرمجة، الشبكات، الذكاء الاصطناعي وأمن المعلومات.</p>
+    </a>
+    <a class="department-card" href="communications.html">
+      <span class="icon">📡</span>
+      <h3>الاتصالات</h3>
+      <p>كورسات في معالجة الإشارات، الاتصالات اللاسلكية والشبكات.</p>
+    </a>
+    <a class="department-card" href="control.html">
+      <span class="icon">⚙️</span>
+      <h3>التحكم</h3>
+      <p>كورسات في النظم الخطية، الـ PLC، والروبوتات والأتمتة.</p>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  بوابة كورسات الطلبة &middot; مشروع طلابي &middot; البيانات مخزنة محليًا مؤقتًا
+</footer>
+
+<script src="js/storage.js"></script>
+<script>
+  function renderWebinarBanner() {
+    const webinar = pruneExpiredWebinar();
+    const slot = document.getElementById("webinar-banner-slot");
+    if (!webinar) {
+      slot.innerHTML = "";
+      return;
+    }
+    const dt = new Date(webinar.datetime);
+    const dateStr = dt.toLocaleString("ar-EG", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
+    slot.innerHTML = `
+      <div class="webinar-banner">
+        <div>
+          <span class="label">ويبنار قادم</span>
+          <h3>${escapeHtml(webinar.title)}</h3>
+          <div class="meta">د. ${escapeHtml(webinar.doctorName)} &middot; ${dateStr}</div>
+        </div>
+        <a class="btn" href="${escapeAttr(webinar.link)}" target="_blank" rel="noopener">تفاصيل / رابط الحضور</a>
+      </div>
+    `;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+  function escapeAttr(str) {
+    return String(str).replace(/"/g, "&quot;");
+  }
+
+  renderWebinarBanner();
+  setInterval(renderWebinarBanner, 60000);
+</script>
+</body>
+</html>

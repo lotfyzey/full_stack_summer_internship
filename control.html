@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>التحكم - بوابة كورسات الطلبة</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-department="control">
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title">بوابة <span>كورسات الطلبة</span></div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="computer.html">هندسة الحاسب</a></li>
+        <li><a href="communications.html">الاتصالات</a></li>
+        <li><a href="control.html" class="active">التحكم</a></li>
+        <li><a href="material.html">Material</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-intro">
+    <h1>كورسات التحكم</h1>
+    <p>كل الكورسات المقترحة من الطلبة في قسم التحكم. لو عندك كورس مفيد شاركه مع زمايلك.</p>
+  </section>
+
+  <section class="panel">
+    <h2>إضافة كورس جديد</h2>
+    <form id="add-course-form">
+      <div class="form-row">
+        <label for="c-name">اسم الكورس</label>
+        <input type="text" id="c-name" name="name" required />
+      </div>
+      <div class="form-row">
+        <label for="c-desc">وصف مختصر</label>
+        <textarea id="c-desc" name="description" required></textarea>
+      </div>
+      <div class="form-row">
+        <label for="c-link">رابط الكورس</label>
+        <input type="url" id="c-link" name="link" placeholder="https://..." required />
+      </div>
+      <button type="submit" class="btn-primary">إضافة الكورس</button>
+    </form>
+  </section>
+
+  <div class="search-box">
+    <input type="text" id="course-search" placeholder="ابحث عن كورس بالاسم..." />
+  </div>
+
+  <div id="courses-list" class="item-list"></div>
+</main>
+
+<footer class="site-footer">
+  بوابة كورسات الطلبة &middot; مشروع طلابي &middot; البيانات مخزنة محليًا مؤقتًا
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/courses.js"></script>
+</body>
+</html>

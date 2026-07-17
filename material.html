@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Material - بوابة كورسات الطلبة</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title">بوابة <span>كورسات الطلبة</span></div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="computer.html">هندسة الحاسب</a></li>
+        <li><a href="communications.html">الاتصالات</a></li>
+        <li><a href="control.html">التحكم</a></li>
+        <li><a href="material.html" class="active">Material</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-intro">
+    <h1>Material</h1>
+    <p>فيديوهات عن الدراسة والسفر والفريلانسينج، وكمان تقدر تتابع أي ويبنار من دكاترة الكلية.</p>
+  </section>
+
+  <div id="webinar-card-slot"></div>
+
+  <section class="panel">
+    <h2>📅 حجز ويبنار (للدكاترة)</h2>
+    <form id="book-webinar-form">
+      <div class="form-row">
+        <label for="w-doctor">اسم الدكتور</label>
+        <input type="text" id="w-doctor" name="doctorName" required />
+      </div>
+      <div class="form-row">
+        <label for="w-title">عنوان الويبنار</label>
+        <input type="text" id="w-title" name="title" required />
+      </div>
+      <div class="form-row">
+        <label for="w-datetime">المعاد</label>
+        <input type="datetime-local" id="w-datetime" name="datetime" required />
+      </div>
+      <div class="form-row">
+        <label for="w-link">رابط زووم / تيمز</label>
+        <input type="url" id="w-link" name="link" placeholder="https://..." required />
+      </div>
+      <button type="submit" class="btn-secondary">حجز الويبنار</button>
+      <p class="form-hint">الإعلان هيظهر هنا وكمان في الصفحة الرئيسية لحد ما ميعاده يعدي.</p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>إضافة فيديو</h2>
+    <form id="add-video-form">
+      <div class="form-row">
+        <label for="v-title">عنوان الفيديو</label>
+        <input type="text" id="v-title" name="title" required />
+      </div>
+      <div class="form-row">
+        <label for="v-desc">وصف مختصر</label>
+        <textarea id="v-desc" name="description" required></textarea>
+      </div>
+      <div class="form-row">
+        <label for="v-link">رابط الفيديو</label>
+        <input type="url" id="v-link" name="link" placeholder="https://..." required />
+      </div>
+      <div class="form-row">
+        <label for="v-category">التصنيف</label>
+        <select id="v-category" name="category" required>
+          <option value="دراسة">دراسة</option>
+          <option value="سفر">سفر</option>
+          <option value="فريلانسينج">فريلانسينج</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">إضافة الفيديو</button>
+    </form>
+  </section>
+
+  <div id="videos-list" class="item-list"></div>
+</main>
+
+<footer class="site-footer">
+  بوابة كورسات الطلبة &middot; مشروع طلابي &middot; البيانات مخزنة محليًا مؤقتًا
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/material.js"></script>
+</body>
+</html>
